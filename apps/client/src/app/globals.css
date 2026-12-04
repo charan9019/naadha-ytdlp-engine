@@ -1,0 +1,538 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@import "../components/room/scrollbar.css";
+
+/* The theme engine (src/theme) sets [data-theme] on <html>. */
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/*
+ * NAADHA token bridge.
+ * Every colour below reads a CSS variable that the theme engine writes at runtime.
+ * Old classes such as neutral-900, primary-500 or text-white keep working,
+ * but now follow the active theme, so one change repaints the whole app.
+ */
+@theme inline {
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-inter: var(--font-ui);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --color-white: var(--nd-white);
+  --color-black: var(--nd-black);
+  --color-neutral-50: var(--n-50);
+  --color-zinc-50: var(--n-50);
+  --color-gray-50: var(--n-50);
+  --color-slate-50: var(--n-50);
+  --color-stone-50: var(--n-50);
+  --color-neutral-100: var(--n-100);
+  --color-zinc-100: var(--n-100);
+  --color-gray-100: var(--n-100);
+  --color-slate-100: var(--n-100);
+  --color-stone-100: var(--n-100);
+  --color-neutral-200: var(--n-200);
+  --color-zinc-200: var(--n-200);
+  --color-gray-200: var(--n-200);
+  --color-slate-200: var(--n-200);
+  --color-stone-200: var(--n-200);
+  --color-neutral-300: var(--n-300);
+  --color-zinc-300: var(--n-300);
+  --color-gray-300: var(--n-300);
+  --color-slate-300: var(--n-300);
+  --color-stone-300: var(--n-300);
+  --color-neutral-400: var(--n-400);
+  --color-zinc-400: var(--n-400);
+  --color-gray-400: var(--n-400);
+  --color-slate-400: var(--n-400);
+  --color-stone-400: var(--n-400);
+  --color-neutral-500: var(--n-500);
+  --color-zinc-500: var(--n-500);
+  --color-gray-500: var(--n-500);
+  --color-slate-500: var(--n-500);
+  --color-stone-500: var(--n-500);
+  --color-neutral-600: var(--n-600);
+  --color-zinc-600: var(--n-600);
+  --color-gray-600: var(--n-600);
+  --color-slate-600: var(--n-600);
+  --color-stone-600: var(--n-600);
+  --color-neutral-700: var(--n-700);
+  --color-zinc-700: var(--n-700);
+  --color-gray-700: var(--n-700);
+  --color-slate-700: var(--n-700);
+  --color-stone-700: var(--n-700);
+  --color-neutral-800: var(--n-800);
+  --color-zinc-800: var(--n-800);
+  --color-gray-800: var(--n-800);
+  --color-slate-800: var(--n-800);
+  --color-stone-800: var(--n-800);
+  --color-neutral-900: var(--n-900);
+  --color-zinc-900: var(--n-900);
+  --color-gray-900: var(--n-900);
+  --color-slate-900: var(--n-900);
+  --color-stone-900: var(--n-900);
+  --color-neutral-950: var(--n-950);
+  --color-zinc-950: var(--n-950);
+  --color-gray-950: var(--n-950);
+  --color-slate-950: var(--n-950);
+  --color-stone-950: var(--n-950);
+  --color-primary-50: var(--a-50);
+  --color-primary-100: var(--a-100);
+  --color-primary-200: var(--a-200);
+  --color-primary-300: var(--a-300);
+  --color-primary-400: var(--a-400);
+  --color-primary-500: var(--a-500);
+  --color-primary-600: var(--a-600);
+  --color-primary-700: var(--a-700);
+  --color-primary-800: var(--a-800);
+  --color-primary-900: var(--a-900);
+  --color-primary-950: var(--a-950);
+  --color-green-400: var(--nd-ok);
+  --color-green-500: var(--nd-ok);
+  --color-green-600: var(--nd-ok);
+  --color-emerald-500: var(--nd-ok);
+  --color-yellow-500: var(--nd-warn);
+  --color-yellow-600: var(--nd-warn);
+  --color-amber-500: var(--nd-warn);
+  --color-red-400: var(--nd-bad);
+  --color-red-500: var(--nd-bad);
+  --color-red-600: var(--nd-bad);
+
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-2xl: var(--r-2xl);
+
+  --animate-sound-wave-1: sound-wave-1 1.2s ease-in-out infinite;
+  --animate-sound-wave-2: sound-wave-2 1.4s ease-in-out infinite;
+  --animate-sound-wave-3: sound-wave-3 1s ease-in-out infinite;
+}
+
+/* Default (Obsidian) values so the first paint is correct before JS runs. */
+:root {
+  --nd-bg: #050506;
+  --nd-surface: #0e0f11;
+  --nd-raised: #17181a;
+  --nd-text: #ececea;
+  --nd-text-dim: #96969a;
+  --nd-text-faint: #5f6063;
+  --nd-accent: #c8f169;
+  --nd-accent-rgb: 200 241 105;
+  --nd-on-accent: #0a0a0b;
+  --nd-text-rgb: 236 236 234;
+  --nd-bg-rgb: 5 5 6;
+  --nd-surface-rgb: 14 15 17;
+  --nd-line: rgb(236 236 234 / 0.14);
+  --nd-line-strong: rgb(236 236 234 / 0.23);
+  --nd-panel-alpha: 0.86;
+  --nd-panel-blur: 10px;
+  --nd-white: #f7f7f5;
+  --nd-black: #000;
+  --nd-ok: #6ee7a8;
+  --nd-warn: #fbbf24;
+  --nd-bad: #ff6b7a;
+  --nd-pad: 16px;
+  --nd-gap: 10px;
+  --nd-row: 44px;
+  --nd-bar-h: 92px;
+  --nd-rail: 56px;
+  --r-xs: 1px;
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+  --r-xl: 6px;
+  --r-2xl: 8px;
+  --radius: 4px;
+  --background: #050506;
+  --foreground: #ececea;
+  --card: #0e0f11;
+  --card-foreground: #ececea;
+  --popover: #0e0f11;
+  --popover-foreground: #ececea;
+  --primary: #c8f169;
+  --primary-foreground: #0a0a0b;
+  --secondary: #1d1e20;
+  --secondary-foreground: #ececea;
+  --muted: #1d1e20;
+  --muted-foreground: #96969a;
+  --accent: #1d1e20;
+  --accent-foreground: #ececea;
+  --destructive: #7f2630;
+  --destructive-foreground: #ff8f9b;
+  --border: rgb(236 236 234 / 0.14);
+  --input: rgb(236 236 234 / 0.23);
+  --ring: #c8f169;
+  --n-950: #050506;
+  --n-900: #0e0f11;
+  --n-800: #1d1e20;
+  --n-700: #2a2b2d;
+  --n-600: #3d3e40;
+  --n-500: #58595b;
+  --n-400: #77787a;
+  --n-300: #99999b;
+  --n-200: #bdbdbc;
+  --n-100: #dcdcda;
+  --n-50: #ececea;
+  --a-50: #f8fde9;
+  --a-100: #f1fad3;
+  --a-200: #e6f6b0;
+  --a-300: #daf187;
+  --a-400: #d0ef73;
+  --a-500: #c8f169;
+  --a-600: #a4c656;
+  --a-700: #809b45;
+  --a-800: #5d7132;
+  --a-900: #404f23;
+  --a-950: #272f15;
+  color-scheme: dark;
+}
+
+.h-dvh {
+  height: 100vh;
+  height: 100dvh;
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pb-safe-plus-4 {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    background: var(--nd-bg);
+    color: var(--nd-text);
+  }
+  body {
+    font-feature-settings:
+      "tnum" 1,
+      "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgb(var(--nd-accent-rgb) / 0.35);
+    color: var(--nd-text);
+  }
+  :focus-visible {
+    outline: 2px solid var(--nd-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ───────── NAADHA design primitives ───────── */
+
+/* Mono micro-label: the voice of the interface */
+.nd-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nd-text-faint);
+}
+
+/* Docked panel: layered surface, hairline edge, optional see-through */
+.nd-panel {
+  background: rgb(var(--nd-surface-rgb) / var(--nd-panel-alpha));
+  -webkit-backdrop-filter: blur(var(--nd-panel-blur));
+  backdrop-filter: blur(var(--nd-panel-blur));
+  border: 1px solid var(--nd-line);
+}
+.nd-panel-flat {
+  background: var(--nd-surface);
+  border: 1px solid var(--nd-line);
+}
+.nd-hair-t {
+  border-top: 1px solid var(--nd-line);
+}
+.nd-hair-b {
+  border-bottom: 1px solid var(--nd-line);
+}
+.nd-hair-l {
+  border-left: 1px solid var(--nd-line);
+}
+.nd-hair-r {
+  border-right: 1px solid var(--nd-line);
+}
+
+/* Chamfered corner, used instead of rounded boxes on key controls */
+.nd-notch {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.nd-notch-sm {
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+/* Corner registration marks */
+.nd-marks {
+  position: relative;
+}
+.nd-marks::before,
+.nd-marks::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: var(--nd-accent);
+  opacity: 0.7;
+}
+.nd-marks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.nd-marks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* Buttons. data-btn on <html> switches the whole app between three looks. */
+.nd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  transition:
+    transform 90ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+.nd-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+.nd-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.nd-btn-primary {
+  background: var(--nd-accent);
+  color: var(--nd-on-accent);
+  border-color: var(--nd-accent);
+}
+.nd-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 0 0 3px rgb(var(--nd-accent-rgb) / 0.22);
+}
+[data-btn="outline"] .nd-btn-primary {
+  background: transparent;
+  color: var(--nd-accent);
+}
+[data-btn="outline"] .nd-btn-primary:hover:not(:disabled) {
+  background: rgb(var(--nd-accent-rgb) / 0.1);
+}
+[data-btn="soft"] .nd-btn-primary {
+  background: rgb(var(--nd-accent-rgb) / 0.16);
+  color: var(--nd-accent);
+  border-color: transparent;
+}
+[data-btn="soft"] .nd-btn-primary:hover:not(:disabled) {
+  background: rgb(var(--nd-accent-rgb) / 0.26);
+}
+.nd-btn-ghost {
+  background: transparent;
+  color: var(--nd-text-dim);
+  border-color: var(--nd-line);
+}
+.nd-btn-ghost:hover:not(:disabled) {
+  color: var(--nd-text);
+  border-color: var(--nd-line-strong);
+  background: rgb(var(--nd-text-rgb) / 0.05);
+}
+.nd-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  color: var(--nd-text-dim);
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  transition:
+    color 120ms,
+    background-color 120ms,
+    border-color 120ms,
+    transform 90ms;
+}
+.nd-icon-btn:hover:not(:disabled) {
+  color: var(--nd-text);
+  background: rgb(var(--nd-text-rgb) / 0.06);
+}
+.nd-icon-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.nd-icon-btn[data-on="true"] {
+  color: var(--nd-accent);
+  border-color: rgb(var(--nd-accent-rgb) / 0.35);
+  background: rgb(var(--nd-accent-rgb) / 0.08);
+}
+.nd-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Existing shadcn Button (default variant) follows the same button style */
+[data-btn="outline"] button.bg-primary {
+  background: transparent;
+  color: var(--nd-accent);
+  border: 1px solid var(--nd-accent);
+}
+[data-btn="soft"] button.bg-primary {
+  background: rgb(var(--nd-accent-rgb) / 0.16);
+  color: var(--nd-accent);
+}
+
+/* Kbd chip */
+.nd-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  line-height: 1.5;
+  border: 1px solid var(--nd-line-strong);
+  border-radius: var(--r-sm);
+  color: var(--nd-text-dim);
+}
+
+/* Ambient glow behind the stage; hidden when motion is reduced */
+.nd-ambient {
+  background:
+    radial-gradient(60% 50% at 20% 0%, rgb(var(--nd-accent-rgb) / 0.1), transparent 70%),
+    radial-gradient(40% 40% at 100% 100%, rgb(var(--nd-accent-rgb) / 0.05), transparent 70%);
+}
+[data-motion="reduce"] .nd-ambient {
+  background: none;
+}
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Scan line used in loading and empty states */
+@keyframes nd-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+@keyframes nd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes nd-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes nd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nd-rise {
+  animation: nd-rise 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@theme {
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes sound-wave-1 {
+    0%,
+    100% {
+      height: 40%;
+    }
+    50% {
+      height: 70%;
+    }
+  }
+  @keyframes sound-wave-2 {
+    0%,
+    100% {
+      height: 80%;
+    }
+    50% {
+      height: 40%;
+    }
+  }
+  @keyframes sound-wave-3 {
+    0%,
+    100% {
+      height: 60%;
+    }
+    33% {
+      height: 80%;
+    }
+    66% {
+      height: 30%;
+    }
+  }
+}
