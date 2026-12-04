@@ -22,9 +22,17 @@ COPY packages/shared ./packages/shared
 WORKDIR /app/apps/server
 RUN bun run build
 
-# Stage 3: Runner - final production image (self-contained bundle, no node_modules)
+# Stage 3: Runner - include yt-dlp and its runtime dependencies
 FROM oven/bun:1-slim AS runner
 WORKDIR /app/apps/server
+
+# Install Python, yt-dlp, FFmpeg and Deno
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 python3-pip ffmpeg ca-certificates curl unzip \
+    && python3 -m pip install --break-system-packages --no-cache-dir "yt-dlp[default]" \
+    && curl -fsSL https://deno.land/install.sh | DENO_INSTALL=/usr/local sh \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /app/apps/server/dist ./dist
 

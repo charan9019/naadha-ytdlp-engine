@@ -56,18 +56,28 @@ export const handleStreamMusic: HandlerFunction<ExtractWSRequestFrom["STREAM_MUS
     console.log(`Downloading audio from: ${streamUrl}`);
     const response = await fetch(streamUrl);
 
-    // Generate a unique filename for R2
-    const fileName = generateAudioFileName(`${originalName}.mp3`);
-
     if (!response.ok) {
       throw new Error(`Failed to download audio: ${response.status}`);
     }
 
+    // Preserve the actual audio format returned by YouTube instead of
+    // labelling every downloaded stream as an MP3 file.
+    const contentType = response.headers.get("content-type") ?? "audio/mpeg";
+    const normalizedType = contentType.toLowerCase();
+    const extension =
+      normalizedType.includes("audio/mp4") || normalizedType.includes("audio/x-m4a")
+        ? "m4a"
+        : normalizedType.includes("audio/webm")
+          ? "webm"
+          : normalizedType.includes("audio/ogg")
+            ? "ogg"
+            : normalizedType.includes("audio/mpeg")
+              ? "mp3"
+              : "bin";
+    const fileName = generateAudioFileName(`${originalName}.${extension}`);
+
     // Get audio bytes
     const arrayBuffer = await response.arrayBuffer();
-
-    // Get content type from response headers, fallback to audio/mpeg
-    const contentType = response.headers.get("content-type") ?? "audio/mpeg";
 
     // Upload directly to R2
     console.log(`Uploading to R2: room-${roomId}/${fileName}`);
